@@ -1,0 +1,41 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "mkdir",
+      "command": "mkdir",
+      "args": [
+        "-p",
+        "output"
+      ],
+      "env": {}
+    },
+    {
+      "name": "xelatex",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=output",
+        "-jobname=ebook",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "xelatex x5",
+      "tools": [
+        "mkdir",
+        "xelatex",
+        "xelatex",
+        "xelatex",
+        "xelatex",
+        "xelatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/output",
+  "latex-workshop.latex.rootFile.doNotPrompt": true
+}

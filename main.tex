@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{config/packages}
+\input{config/colors}
+\input{config/styles}
+\input{config/commands}
+\input{assets/diagrams/illustrations}
+
+\begin{document}
+
+\pagecolor{paper}
+
+\frontmatter
+\pagestyle{plain}
+\input{chapters/00_frontmatter}
+
+\mainmatter
+\pagestyle{fancy}
+
+\part{MEMULAI}
+\input{chapters/01_introduction}
+
+\part{PUSTAKA POLA}
+\input{chapters/02_basic_patterns}
+\input{chapters/03_difference_patterns}
+\input{chapters/04_alternating_patterns}
+\input{chapters/05_advanced_patterns}
+
+\part{STRATEGI PEMECAHAN MASALAH}
+\input{chapters/06_problem_solving}
+
+\part{LATIHAN \& EVALUASI}
+\input{chapters/07_practice}
+\input{chapters/08_mock_test}
+\input{chapters/09_solutions}
+
+\part{LEMBAR REFERENSI CEPAT}
+\input{chapters/10_cheatsheet}
+
+\end{document}

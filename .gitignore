@@ -1,0 +1,8 @@
+output/
+build/
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk

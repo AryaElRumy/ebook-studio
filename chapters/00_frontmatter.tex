@@ -1,0 +1,137 @@
+% =====================================================================
+% SAMPUL
+% =====================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay, x=1in, y=1in]
+  \begin{scope}[shift={(current page.south west)}]
+    % latar kertas
+    \fill[paper] (0,0) rectangle (8.27,11.69);
+
+    % baris meta atas
+    \node[anchor=base west, text=accentink] at (0.6,10.98)
+      {\sffamily\bfseries\fontsize{7.6}{7.6}\selectfont{\addfontfeatures{LetterSpace=28}PANDUAN BELAJAR RINGKAS}};
+    \node[anchor=base east, text=midgray] at (7.67,10.98)
+      {\sffamily\fontsize{7}{7}\selectfont{\addfontfeatures{LetterSpace=20}EDISI 1.0\enspace·\enspace 2026}};
+    \draw[ink, line width=0.5pt] (0.6,10.78) -- (7.67,10.78);
+
+    % judul
+    \node[anchor=base west, text=ink, inner sep=0pt] at (0.6,8.62)
+      {\sffamily\fontsize{60}{60}\selectfont MENGUASAI};
+    \node[anchor=base west, text=ink, inner sep=0pt] at (0.6,7.60)
+      {\sffamily\bfseries\fontsize{60}{60}\selectfont POLA};
+    \node[anchor=base west, text=ink, inner sep=0pt] at (0.6,6.58)
+      {\sffamily\bfseries\fontsize{60}{60}\selectfont BILANGAN\textcolor{accent}{.}};
+
+    % subjudul
+    \node[anchor=north west, text=inkmuted, inner sep=0pt, align=left] at (0.6,5.98)
+      {\sffamily\fontsize{13.5}{19}\selectfont Strategi Mengenali Pola dan Menyelesaikan\\[1pt]Soal Barisan Bilangan TIU};
+
+    % garis emas pendek
+    \draw[accent, line width=1.4pt] (0.6,4.62) -- (1.35,4.62);
+
+    % pita bawah terang
+    \fill[goldsoft] (0,0) rectangle (8.27,3.55);
+    \draw[accent, line width=1pt] (0,3.55) -- (8.27,3.55);
+
+    \node[anchor=base west, text=accentink] at (0.6,2.92)
+      {\sffamily\bfseries\fontsize{7.4}{7.4}\selectfont{\addfontfeatures{LetterSpace=26}CONTOH POLA}};
+    \node[anchor=base east, text=inkmuted] at (7.67,2.92)
+      {\sffamily\fontsize{6.8}{6.8}\selectfont{\addfontfeatures{LetterSpace=18}BARISAN DAN POLA BILANGAN}};
+
+    % barisan bilangan dengan panah melengkung
+    \foreach \n [count=\i] in {2,4,8,16,32}{
+      \pgfmathsetmacro{\nx}{1.25+(\i-1)*1.14}
+      \node[anchor=center, text=ink, inner sep=0pt] at (\nx,1.16)
+        {\sffamily\bfseries\fontsize{44}{44}\selectfont \n};
+      \coordinate (c\i) at (\nx,1.62);
+    }
+    \node[anchor=center, text=accentink, inner sep=0pt] at (6.95,1.16)
+      {\sffamily\bfseries\fontsize{44}{44}\selectfont ?};
+    \coordinate (c6) at (6.95,1.62);
+
+    \foreach \a/\b in {c1/c2, c2/c3, c3/c4, c4/c5, c5/c6}{
+      \draw[-{Stealth[length=2.2mm,width=1.7mm]}, accent, line width=1pt]
+        (\a) to[bend left=50]
+        node[above=0.5mm, text=accentink, font=\sffamily\bfseries\small] {$\times 2$}
+        (\b);
+    }
+
+    \node[anchor=base west, text=inkmuted] at (0.6,0.45)
+      {\sffamily\fontsize{6.6}{6.6}\selectfont{\addfontfeatures{LetterSpace=18}TEMUKAN POLANYA\enspace·\enspace SELESAIKAN SOALNYA DENGAN CEPAT}};
+  \end{scope}
+\end{tikzpicture}
+\clearpage
+
+% =====================================================================
+% HAK CIPTA & PENAFIAN
+% =====================================================================
+\thispagestyle{empty}
+\vspace*{1cm}
+{\sffamily\bfseries\fontsize{11}{11}\selectfont\color{accentink}%
+  {\addfontfeatures{LetterSpace=24}MENGUASAI POLA BILANGAN}\par}
+\vspace{2mm}
+{\sffamily\small\color{inkmuted}Panduan Belajar Ringkas\par}
+\vspace{14mm}
+
+{\sffamily\footnotesize\color{ink}%
+\textbf{Hak Cipta}\par
+\vspace{1mm}
+Hak Cipta \textcopyright{} 2026 ingpoww. Seluruh hak cipta dilindungi undang-undang. Dilarang memperbanyak, mendistribusikan, atau mempublikasikan kembali sebagian maupun seluruh isi buku ini tanpa izin tertulis dari pemilik hak cipta.\par}
+\vspace{8mm}
+
+{\sffamily\footnotesize\color{ink}%
+\textbf{Penafian}\par
+\vspace{1mm}
+Buku ini merupakan bahan pembelajaran mandiri yang disusun untuk membantu pembaca memahami pola bilangan dan berlatih mengerjakan soal numerik TIU. Materi ini bukan materi resmi, bukan bocoran soal, dan tidak berafiliasi dengan instansi pemerintah maupun penyelenggara seleksi ASN.\par
+\vspace{2mm}
+Penulis telah berupaya memeriksa seluruh contoh dan latihan agar tepat dan konsisten. Meskipun demikian, tidak ada jaminan bahwa materi bebas dari kesalahan. Pembaca dianjurkan memverifikasi setiap konsep dan mengikuti ketentuan resmi yang berlaku.\par}
+\vspace{8mm}
+
+{\sffamily\footnotesize\color{ink}%
+\textbf{Informasi Edisi}\par
+\vspace{1mm}
+Edisi 1.0\enspace·\enspace 2026\enspace·\enspace Bahasa Indonesia\par
+Disusun untuk pembelajaran mandiri.\par}
+
+\vfill
+{\sffamily\fontsize{7}{7}\selectfont\color{midgray}%
+  {\addfontfeatures{LetterSpace=22}ingpoww}\par}
+
+\clearpage
+
+% =====================================================================
+% DAFTAR ISI
+% =====================================================================
+\tableofcontents
+\clearpage
+
+% =====================================================================
+% CARA MENGGUNAKAN BUKU INI
+% =====================================================================
+\chapter*{Cara Menggunakan Buku Ini}
+\addcontentsline{toc}{chapter}{Cara Menggunakan Buku Ini}
+\markboth{Cara Menggunakan Buku Ini}{}
+
+\lead{Buku ini dirancang sebagai panduan latihan, bukan buku teori. Fokus utamanya adalah melatih kepekaan mengenali pola bilangan dan menyelesaikan soal TIU dengan langkah yang jelas.}
+
+Ikuti urutan berikut agar latihan terasa terarah:
+
+\begin{enumerate}
+  \item \textbf{Mulai dari Bab 01.} Pahami dulu bagaimana soal barisan bilangan disajikan dan kesalahan umum yang perlu dihindari.
+  \item \textbf{Pelajari pola satu per satu (Bab 02--05).} Baca bagian ``Kenali Polanya'', amati contoh, lalu kerjakan soal latihan \emph{tanpa} melihat pembahasan.
+  \item \textbf{Gunakan Bab 06 sebagai kerangka berpikir.} Terapkan Lima Langkah Deteksi Pola saat kamu bingung menentukan arah.
+  \item \textbf{Kerjakan Bab 07 secara bertingkat.} Mulai dari Tingkat 1, lalu naik setelah tingkat akurasi membaik. Catat waktu pengerjaanmu.
+  \item \textbf{Uji kemampuan di Bab 08.} Kerjakan 15 soal campuran dalam 15 menit, lalu periksa jawaban dan skor.
+  \item \textbf{Evaluasi di Bab 09, ulangi di Bab 10.} Bandingkan alasan setiap langkah, bukan hanya jawaban akhirnya. Gunakan lembar referensi cepat sebelum ujian.
+\end{enumerate}
+
+\vspace{2mm}
+
+\begin{note}[Cara Memakai Latihan]
+\begin{itemize}
+  \item Kerjakan latihan di ruang coretan yang tersedia sebelum memilih jawaban.
+  \item Tandai soal yang ragu-ragu; bagian pembahasan menjelaskan alasan di balik setiap langkah.
+  \item Kecepatan mengikuti ketepatan: jangan mengejar waktu sebelum pola terlihat jelas.
+\end{itemize}
+\end{note}
+\clearpage

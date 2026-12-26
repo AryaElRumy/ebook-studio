@@ -1,0 +1,82 @@
+\chapter{Pola Berselang-Seling \& Gabungan}
+\label{chap:alternating}
+
+\lead{Tidak semua barisan bergerak dengan satu aturan. Sebagian soal menyembunyikan dua pola yang berselang-seling atau menggabungkan dua operasi.}
+
+\section{Dua Barisan Berselang-Seling}
+
+Satu barisan bisa terdiri dari dua barisan yang disisipkan. Periksa suku pada posisi ganjil dan suku pada posisi genap secara terpisah.
+
+\begin{patternexample}{Dua Barisan Disisipkan}
+\interleavedpattern{2,10,4,20,6,30,\textcolor{accent}{?}}{+2}{+10}
+\vspace{1mm}
+Posisi ganjil: $2, 4, 6, \ldots$ (bertambah $2$). Posisi genap: $10, 20, 30, \ldots$ (bertambah $10$). Suku berikutnya adalah suku ganjil berikutnya: $8$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan suku berikutnya dari barisan berikut.
+\seq{2,\ 10,\ 4,\ 20,\ 6,\ 30,\ \ldots}
+\choices{8}{9}{10}{40}{60}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Operasi Bergantian}
+
+Dua operasi berbeda bisa digunakan bergantian, misalnya ``tambah 3'' lalu ``kali 2''. Periksa apakah operasi yang sama muncul kembali pada langkah selang-seling.
+
+\begin{patternexample}{Operasi Bergantian}
+\arrowpattern{2,5,10,13,26,29,\textcolor{accent}{?}}{+3,\times 2,+3,\times 2,+3,\times 2}
+\vspace{1mm}
+Operasi: $+3$, $\times 2$, $+3$, $\times 2$, $+3$. Berikutnya $\times 2$: $29 \times 2 = 58$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan suku berikutnya dari barisan berikut.
+\seq{2,\ 5,\ 10,\ 13,\ 26,\ 29,\ \ldots}
+\choices{32}{48}{55}{58}{61}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Operasi Aritmetika Gabungan}
+
+Satu operasi bisa berupa gabungan, misalnya ``dikalikan 2 lalu ditambah 1''. Periksa apakah satu aturan yang sama berlaku untuk setiap suku.
+
+\begin{patternexample}{Kali Dua Tambah Satu}
+\arrowpattern{2,5,11,23,47,\textcolor{accent}{?}}{\times 2+1,\times 2+1,\times 2+1,\times 2+1,\times 2+1}
+\vspace{1mm}
+Setiap suku: $\times 2 + 1$. Berikutnya: $47 \times 2 + 1 = 95$.
+\end{patternexample}
+
+\textit{(Latihan bertingkat untuk pola ini akan ditambahkan pada tahap pengembangan konten.)}
+
+\section{Pola Berulang}
+
+Kelompok angka yang sama muncul kembali secara berkala. Tentukan panjang blok yang berulang, lalu posisikan suku yang ditanyakan.
+
+\begin{patternexample}{Blok Berulang}
+\arrowpattern{2,4,8,2,4,8,\textcolor{accent}{?}}{\times 2,\times 2,\div 4,\times 2,\times 2,\div 4}
+\vspace{1mm}
+Blok yang berulang adalah $2, 4, 8$. Suku berikutnya kembali ke $2$.
+\end{patternexample}
+
+\textit{(Latihan bertingkat untuk pola ini akan ditambahkan pada tahap pengembangan konten.)}
+
+\section{Barisan Campuran}
+
+Sebagian soal menggabungkan lebih dari satu pendekatan: selisih yang berubah, blok berulang, atau bilangan khusus. Kerjakan bertahap dan catat temuan sementara.
+
+\begin{patternexample}{Campuran Bertahap}
+\arrowpattern{1,2,4,7,11,16,\textcolor{accent}{?}}{+1,+2,+3,+4,+5,+6}
+\vspace{1mm}
+Selisih: $+1, +2, +3, +4, +5$. Selisih berikutnya $+6$, sehingga suku berikutnya: $16+6=22$.
+\end{patternexample}
+
+\textit{(Latihan bertingkat untuk pola ini akan ditambahkan pada tahap pengembangan konten.)}
+
+\begin{examtip}
+Saat barisan terasa ``tidak masuk akal'', tulis ulang suku ganjil dan genap di dua baris terpisah. Pola berselang sering langsung terlihat.
+\end{examtip}
+
+\begin{commonmistake}
+Memaksakan satu operasi untuk semua suku padahal operasinya bergantian. Periksa minimal dua siklus sebelum menyimpulkan.
+\end{commonmistake}

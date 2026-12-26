@@ -1,0 +1,26 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm,
+  start/.style={draw=none, rounded corners=1.8mm, fill=goldsoft, text=ink,
+    font=\sffamily\bfseries\small, minimum width=13cm, minimum height=0.85cm, align=center},
+  stepbox/.style={draw=ink, line width=0.5pt, rounded corners=1.8mm, fill=white,
+    text=ink, font=\sffamily\small, minimum width=13cm, minimum height=1.0cm,
+    align=left, inner xsep=4mm, inner ysep=2mm},
+  done/.style={draw=accent, line width=0.5pt, rounded corners=1.8mm, fill=goldsoft, text=ink,
+    font=\sffamily\bfseries\small, minimum width=13cm, minimum height=0.85cm, align=center},
+  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, draw=midgray, line width=0.7pt},
+]
+\node[start] (s) {Barisan bilangan diberikan};
+\node[stepbox, below=of s] (d1) {\textbf{1.\ Periksa Selisih}\quad periksa selisih antarsuku};
+\node[stepbox, below=of d1] (d2) {\textbf{2.\ Periksa Rasio}\quad periksa perkalian atau pembagian};
+\node[stepbox, below=of d2] (d3) {\textbf{3.\ Periksa Selisih Tingkat Kedua}\quad periksa selisih dari selisih};
+\node[stepbox, below=of d3] (d4) {\textbf{4.\ Periksa Pola Berselang-Seling}\quad periksa dua pola berselang-seling};
+\node[stepbox, below=of d4] (d5) {\textbf{5.\ Periksa Bilangan Khusus}\quad periksa kuadrat, kubik, prima, Fibonacci, segitiga};
+\node[done, below=of d5] (fin) {Pola ditemukan $\rightarrow$ hitung suku yang ditanyakan};
+\foreach \a/\b in {s/d1, d1/d2, d2/d3, d3/d4, d4/d5, d5/fin}
+  \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Alur identifikasi pola. Kerjakan berurutan dan berhenti begitu pola ditemukan.}
+\label{fig:flowchart}
+\end{figure}

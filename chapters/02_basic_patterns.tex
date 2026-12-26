@@ -1,0 +1,98 @@
+\chapter{Pola Bilangan Dasar}
+\label{chap:basic}
+
+\lead{Pola dasar adalah fondasi seluruh soal barisan. Sebelum mencari pola yang rumit, pastikan dulu pola paling sederhana tidak terlewat.}
+
+\section{Penjumlahan dan Pengurangan Konstan}
+
+Setiap suku berubah dengan bilangan yang sama. Periksa selisih dua suku berurutan; jika selalu sama, pola sudah ditemukan.
+
+\begin{patternexample}{Penambahan Tetap}
+\arrowpattern{3,7,11,15,\textcolor{accent}{?}}{+4,+4,+4,+4}
+\vspace{1mm}
+Selisih antarsuku selalu $+4$. Suku berikutnya: $15+4=19$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 1 · Dasar}
+Tentukan suku berikutnya dari barisan berikut.
+\seq{3,\ 7,\ 11,\ 15,\ \ldots}
+\choices{17}{18}{19}{20}{21}
+\answerspace[1.8cm]
+\end{practice}
+
+\begin{examtip}
+Tuliskan selisih di bawah setiap pasangan angka. Jika semuanya sama, kamu tidak perlu memeriksa operasi lain.
+\end{examtip}
+
+\begin{commonmistake}
+Hanya memeriksa dua suku pertama. Pastikan selisih yang sama juga berlaku untuk suku-suku berikutnya.
+\end{commonmistake}
+
+\section{Perkalian dan Pembagian}
+
+Jika angka naik cepat, periksa hasil bagi dua suku berurutan. Rasio yang tetap menandakan pola perkalian atau pembagian.
+
+\begin{patternexample}{Perkalian Tetap}
+\arrowpattern{2,6,18,54,\textcolor{accent}{?}}{\times 3,\times 3,\times 3,\times 3}
+\vspace{1mm}
+Setiap suku dikalikan $3$: $2 \times 3 = 6$, $6 \times 3 = 18$, $18 \times 3 = 54$. Suku berikutnya: $54 \times 3 = 162$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 1 · Dasar}
+Tentukan suku berikutnya dari barisan berikut.
+\seq{2,\ 6,\ 18,\ 54,\ \ldots}
+\choices{108}{126}{144}{156}{162}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Pola Bilangan Segiempat (Kuadrat)}
+
+Barisan $1, 4, 9, 16, 25, \ldots$ adalah bilangan kuadrat, yaitu bilangan segiempat. Ciri cepatnya: selisihnya $+3, +5, +7, +9, \ldots$ (bilangan ganjil berurutan).
+
+\begin{patternexample}{Bilangan Kuadrat}
+\arrowpattern{1,4,9,16,25,\textcolor{accent}{?}}{+3,+5,+7,+9,+11}
+\vspace{1mm}
+Suku ke-$n$ adalah $n^2$: $1^2, 2^2, 3^2, 4^2, 5^2, \ldots$. Suku berikutnya: $6^2 = 36$.
+\end{patternexample}
+
+\squareillustration
+
+\textit{(Latihan bertingkat untuk pola ini akan ditambahkan pada tahap pengembangan konten.)}
+
+\section{Pola Bilangan Kubik}
+
+Barisan $1, 8, 27, 64, \ldots$ adalah kubik bilangan asli. Angka tumbuh lebih cepat daripada kuadrat.
+
+\begin{patternexample}{Bilangan Kubik}
+\seq{1,\ 8,\ 27,\ 64,\ \ldots}
+\vspace{1mm}
+Suku ke-$n$ adalah $n^3$: $1^3, 2^3, 3^3, 4^3, \ldots$. Suku berikutnya: $5^3 = 125$.
+\end{patternexample}
+
+\textit{(Latihan bertingkat untuk pola ini akan ditambahkan pada tahap pengembangan konten.)}
+
+\section{Pola Bilangan Khusus}
+
+Beberapa barisan tidak mengikuti operasi tetap, melainkan himpunan bilangan yang sudah dikenal. Mengenali bentuknya mempercepat pengerjaan.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+\textbf{Jenis Bilangan} & \textbf{Urutan} & \textbf{Ciri Cepat} \\
+\midrule
+Ganjil & $1, 3, 5, 7, 9, \ldots$ & selisih $+2$ \\
+Genap & $2, 4, 6, 8, 10, \ldots$ & habis dibagi $2$ \\
+Prima & $2, 3, 5, 7, 11, 13, \ldots$ & hanya habis dibagi $1$ dan dirinya sendiri \\
+Fibonacci & $1, 1, 2, 3, 5, 8, 13, \ldots$ & suku = jumlah dua suku sebelumnya \\
+Segitiga & $1, 3, 6, 10, 15, 21, \ldots$ & selisih $+2, +3, +4, +5, \ldots$ \\
+Segiempat & $1, 4, 9, 16, 25, \ldots$ & selisih $+3, +5, +7, \ldots$ \\
+\bottomrule
+\end{tabularx}
+\caption{Contoh bilangan khusus yang perlu dikenali.}
+\end{table}
+
+\begin{note}[Konten Tahap Berikutnya]
+Contoh soal dan latihan tambahan untuk tiap bilangan khusus akan dilengkapi pada tahap penulisan konten.
+\end{note}
