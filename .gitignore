@@ -1,5 +1,6 @@
 output/
 build/
+.typeset/
 *.aux
 *.log
 *.toc

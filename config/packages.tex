@@ -1,22 +1,36 @@
 % ---- geometri halaman ----------------------------------------------
-\usepackage[a4paper,inner=2.4cm,outer=2.1cm,top=2.7cm,bottom=2.5cm,
-  headheight=14pt,headsep=0.7cm,footskip=1.2cm]{geometry}
+\usepackage[a4paper,inner=2.6cm,outer=2.3cm,top=2.8cm,bottom=2.7cm,
+  headheight=14pt,headsep=0.7cm,footskip=1.25cm]{geometry}
 
 % ---- huruf & matematika --------------------------------------------
 \usepackage{fontspec}
 \usepackage{amsmath}
 \usepackage{unicode-math}
-\setmainfont{Avenir Next}
-\setsansfont{Avenir Next}
-\setmonofont{Menlo}
-\setmathfont{STIX Two Math}
+\newcommand{\libertinuspath}{/usr/share/texmf-dist/fonts/opentype/public/libertinus-fonts/}
+\newcommand{\interpath}{/usr/share/texmf-dist/fonts/opentype/public/inter/}
+\setmainfont{LibertinusSerif-Regular.otf}[
+  Path=\libertinuspath,
+  BoldFont=LibertinusSerif-Bold.otf,
+  ItalicFont=LibertinusSerif-Italic.otf,
+  BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{Inter-Regular.otf}[
+  Path=\interpath,
+  BoldFont=Inter-SemiBold.otf,
+  ItalicFont=Inter-Italic.otf,
+  BoldItalicFont=Inter-SemiBoldItalic.otf]
+\setmonofont{LibertinusMono-Regular.otf}[Path=\libertinuspath]
+\setmathfont{LibertinusMath-Regular.otf}[Path=\libertinuspath]
 
 % ---- warna, tabel, daftar ------------------------------------------
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tocloft}
 
 % ---- judul, kepala, kotak, gambar ----------------------------------
 \usepackage{fancyhdr}

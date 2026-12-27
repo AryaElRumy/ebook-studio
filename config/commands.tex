@@ -3,32 +3,60 @@
 \newcommand{\partlabel}{\ifnum\value{part}=5 TAMBAHAN\else\ifnum\value{part}<10 0\fi\arabic{part}\fi}
 \renewcommand{\thepart}{\partlabel}
 \newcommand{\partkicker}{\ifnum\value{part}=5 TAMBAHAN\else BAGIAN\ \partlabel\fi}
+\newcommand{\chapterkicker}{\ifnum\value{chapter}>0 BAB \chapterlabel\fi}
 
 % ---- label berjarak ala kapital kecil ------------------------------
 \newcommand{\tracking}[1]{\addfontfeatures{LetterSpace=#1}}
 
 % ---- paragraf pembuka di bawah judul bab ---------------------------
 \newcommand{\lead}[1]{%
-  {\sloppy\sffamily\fontsize{12.5}{17}\selectfont\color{inkmuted}#1\par}%
-  \vspace{2mm}}
+  {\sloppy\rmfamily\fontsize{13.2}{19.5}\selectfont\color{ink}#1\par}%
+  \vspace{2.4mm}}
 
 % ---- tampilan barisan besar di tengah ------------------------------
 \newcommand{\seq}[1]{%
   \par\vspace{1mm}%
-  {\centering\sffamily\bfseries\fontsize{16}{20}\selectfont\color{ink}#1\par}%
+  {\centering\rmfamily\fontsize{17}{21}\selectfont\color{ink}#1\par}%
   \vspace{1mm}}
+
+% ---- tabel angka 3 x 3 dengan satu sel kosong (\gap) ----------------
+\def\gap{?}
+\newcommand{\gridcell}[3]{%
+  \ifstrequal{#3}{\gap}{%
+    \fill[goldsoft] (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5);
+    \node[gridnum, text=accent] at (#1,#2) {?};
+  }{%
+    \node[gridnum] at (#1,#2) {#3};
+  }}
+\newcommand{\gridpuzzle}[9]{%
+  \par\vspace{1.2mm}%
+  {\centering
+  \begin{tikzpicture}[x=1.35cm, y=1.05cm,
+      gridline/.style={draw=accent, line width=0.7pt},
+      gridnum/.style={font=\rmfamily\bfseries\fontsize{16}{18}\selectfont,
+        text=ink}]
+    \gridcell{1}{3}{#1}\gridcell{2}{3}{#2}\gridcell{3}{3}{#3}
+    \gridcell{1}{2}{#4}\gridcell{2}{2}{#5}\gridcell{3}{2}{#6}
+    \gridcell{1}{1}{#7}\gridcell{2}{1}{#8}\gridcell{3}{1}{#9}
+    \draw[gridline] (0.5,0.5) -- (3.5,0.5)
+      (0.5,1.5) -- (3.5,1.5) (0.5,2.5) -- (3.5,2.5)
+      (0.5,3.5) -- (3.5,3.5)
+      (0.5,0.5) -- (0.5,3.5) (1.5,0.5) -- (1.5,3.5)
+      (2.5,0.5) -- (2.5,3.5) (3.5,0.5) -- (3.5,3.5);
+  \end{tikzpicture}\par}%
+  \vspace{1.8mm}}
 
 % ---- barisan dengan panah melengkung antarsuku ---------------------
 \newcommand{\arrowpattern}[3][1.15]{%
   \par\vspace{1.2mm}%
   {\centering
   \begin{tikzpicture}[
-    numnode/.style={font=\sffamily\bfseries\fontsize{15}{17}\selectfont,
+    numnode/.style={font=\rmfamily\bfseries\fontsize{15}{17}\selectfont,
       text=ink, inner sep=1.6pt, minimum height=0.72cm},
-    opnode/.style={font=\sffamily\bfseries\scriptsize, text=accentink,
+    opnode/.style={font=\sffamily\bfseries\scriptsize, text=inkmuted,
       inner sep=1pt},
     curvedarrow/.style={-{Stealth[length=2.2mm,width=1.7mm]}, draw=accent,
-      line width=0.9pt}
+      line width=0.8pt}
   ]
     \foreach \val [count=\i] in {#2} {
       \node[numnode] (pa\i) at (\i*#1,0) {\val};
@@ -46,12 +74,12 @@
   \par\vspace{1.2mm}%
   {\centering
   \begin{tikzpicture}[
-    numnode/.style={font=\sffamily\bfseries\fontsize{15}{17}\selectfont,
+    numnode/.style={font=\rmfamily\bfseries\fontsize{15}{17}\selectfont,
       text=ink, inner sep=1.6pt, minimum height=0.72cm},
-    opnode/.style={font=\sffamily\bfseries\scriptsize, text=accentink,
+    opnode/.style={font=\sffamily\bfseries\scriptsize, text=inkmuted,
       inner sep=1pt},
     curvedarrow/.style={-{Stealth[length=2.2mm,width=1.7mm]}, draw=accent,
-      line width=0.9pt}
+      line width=0.8pt}
   ]
     \foreach \val [count=\i] in {#2} {
       \node[numnode] (ip\i) at (\i*#1,0) {\val};
@@ -70,7 +98,7 @@
   \vspace{2.2mm}}
 
 % ---- pembantu pilihan ganda ----------------------------------------
-\newcommand{\opt}[1]{\textbf{\textcolor{accentink}{#1.}}}
+\newcommand{\opt}[1]{{\sffamily\color{inkmuted}#1.}}
 \newcommand{\choices}[5]{%
   \par\vspace{1.5mm}\noindent
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
@@ -82,7 +110,7 @@
 % ---- ruang menulis untuk mengerjakan -------------------------------
 \newcommand{\answerspace}[1][2.2cm]{%
   \par\vspace{0.6mm}\noindent
-  {\sffamily\footnotesize\color{midgray!60}Ruang coretan}\par
+  {\sffamily\footnotesize\color{midgray}Ruang coretan}\par
   \noindent\rule{0pt}{#1}\par}
 
 % =====================================================================
@@ -91,87 +119,87 @@
 
 % ---- A. Contoh Pola ------------------------------------------------
 \newtcolorbox[auto counter, number within=chapter]{patternexample}[2][]{%
-  enhanced, breakable,
+  enhanced,
   colback=goldsoft, colframe=goldsoft,
-  boxrule=0pt, arc=2mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  borderline west={2.4pt}{0pt}{accent},
-  fonttitle=\sffamily\bfseries\footnotesize,
-  coltitle=accentink,
-  attach title to upper={\par\vspace{2mm}},
-  title={CONTOH POLA\enspace\thetcbcounter\quad{\mdseries\color{midgray}#2}},
+  boxrule=0pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  borderline west={1.2pt}{0pt}{accent},
+  fonttitle=\rmfamily\bfseries\small,
+  coltitle=ink,
+  attach title to upper={\par\vspace{1.4mm}},
+  title={Contoh Pola\enspace\thetcbcounter\quad{\mdseries\sffamily\footnotesize\color{inkmuted}#2}},
   #1}
 
 % ---- B. Soal Latihan -----------------------------------------------
 \newtcolorbox[auto counter, number within=chapter]{practice}[2][]{%
-  enhanced, breakable,
-  colback=white, colframe=ink,
-  boxrule=0.5pt, arc=1.5mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  colbacktitle=ink!8, coltitle=ink,
-  fonttitle=\sffamily\bfseries\small,
-  title={SOAL\enspace\thetcbcounter\quad{\mdseries\color{midgray}#2}},
+  enhanced,
+  colback=paper, colframe=paperline,
+  boxrule=0.5pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  colbacktitle=grays, coltitle=ink,
+  fonttitle=\rmfamily\bfseries\small,
+  title={Soal\enspace\thetcbcounter\quad{\mdseries\sffamily\footnotesize\color{inkmuted}#2}},
   #1}
 
 % ---- C. Pembahasan Bertahap ----------------------------------------
 \newtcolorbox{solution}[2][]{%
   enhanced, breakable,
-  colback=white, colframe=paperline,
-  boxrule=0.4pt, arc=1.5mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  borderline west={2.2pt}{0pt}{ink},
+  colback=paper, colframe=paperline,
+  boxrule=0.4pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  borderline west={1pt}{0pt}{accentink},
   coltitle=ink,
-  fonttitle=\sffamily\bfseries\small,
-  attach title to upper={\par\vspace{2mm}},
-  title={PEMBAHASAN\quad{\mdseries\color{midgray}#2}},
+  fonttitle=\rmfamily\bfseries\small,
+  attach title to upper={\par\vspace{1.4mm}},
+  title={Pembahasan\quad{\mdseries\sffamily\footnotesize\color{inkmuted}#2}},
   #1}
 
 % ---- D. Tips Ujian -------------------------------------------------
 \newtcolorbox{examtip}[1][]{%
-  enhanced, breakable,
+  enhanced,
   colback=goldsoft, colframe=goldsoft,
-  boxrule=0pt, arc=1.5mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  borderline west={2.6pt}{0pt}{accent},
-  coltitle=accentink,
-  fonttitle=\sffamily\bfseries\small,
-  attach title to upper={\par\vspace{1.5mm}},
-  title={TIPS UJIAN},
+  boxrule=0pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  borderline west={1.2pt}{0pt}{accent},
+  coltitle=ink,
+  fonttitle=\rmfamily\bfseries\small,
+  attach title to upper={\par\vspace{1.2mm}},
+  title={Tips Ujian},
   #1}
 
 % ---- E. Kesalahan Umum ---------------------------------------------
 \newtcolorbox{commonmistake}[1][]{%
-  enhanced, breakable,
+  enhanced,
   colback=mistakesoft, colframe=mistakesoft,
   colupper=ink,
-  borderline west={2.6pt}{0pt}{mistakeink},
+  borderline west={1.2pt}{0pt}{mistakeink},
   coltitle=mistakeink,
-  fonttitle=\sffamily\bfseries\small,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  arc=1.5mm,
-  attach title to upper={\par\vspace{1.5mm}},
-  title={KESALAHAN UMUM},
+  fonttitle=\rmfamily\bfseries\small,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  arc=1mm,
+  attach title to upper={\par\vspace{1.2mm}},
+  title={Kesalahan Umum},
   #1}
 
 % ---- F. Referensi Cepat --------------------------------------------
 \newtcolorbox{quickref}[1][Referensi Cepat]{%
-  enhanced, breakable,
-  colback=white, colframe=accent,
-  boxrule=0.7pt, arc=1.5mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
+  enhanced,
+  colback=paper, colframe=accent,
+  boxrule=0.6pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
   coltitle=ink,
-  fonttitle=\sffamily\bfseries\small,
-  attach title to upper={\par\vspace{2mm}},
+  fonttitle=\rmfamily\bfseries\small,
+  attach title to upper={\par\vspace{1.4mm}},
   title={#1}}
 
 % ---- G. Catatan ----------------------------------------------------
 \newtcolorbox{note}[1][Catatan]{%
-  enhanced, breakable,
+  enhanced,
   colback=grays, colframe=grays,
-  boxrule=0pt, arc=1.5mm,
-  left=5mm, right=5mm, top=2.5mm, bottom=3.5mm,
-  borderline west={2.2pt}{0pt}{midgray},
+  boxrule=0pt, arc=1mm,
+  left=4.8mm, right=4.8mm, top=2.3mm, bottom=3.2mm,
+  borderline west={1.2pt}{0pt}{midgray},
   coltitle=ink,
-  fonttitle=\sffamily\bfseries\small,
-  attach title to upper={\par\vspace{1.5mm}},
+  fonttitle=\rmfamily\bfseries\small,
+  attach title to upper={\par\vspace{1.2mm}},
   title={#1}}

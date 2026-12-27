@@ -1,0 +1,226 @@
+\chapter{Pola Tabel}
+\label{chap:tables}
+
+\lead{Soal pola tidak selalu berbentuk barisan. Tabel $3\times3$ dengan satu sel kosong juga sering muncul, dengan aturan yang bisa berbeda-beda. Kenali jenis aturannya lebih dahulu, lalu pilih strategi yang sesuai.}
+
+\section{Operasi Aritmetika pada Baris dan Kolom}
+
+Bentuk paling dasar adalah tabel $3\times3$ dengan satu sel kosong. Aturannya adalah operasi aritmetika antara dua bilangan pada baris atau kolom yang sama.
+
+Langkah praktis mengerjakannya:
+\begin{enumerate}
+  \item Cari dua baris atau dua kolom yang lengkap.
+  \item Uji operasi yang sama pada keduanya: penjumlahan, pengurangan, perkalian, atau pembagian.
+  \item Terapkan aturan itu pada baris atau kolom yang memuat sel kosong.
+  \item Periksa hasilnya dengan baris atau kolom lengkap yang belum dipakai.
+\end{enumerate}
+
+Posisi sel kosong bisa di mana saja, dan aturannya bisa mendatar maupun vertikal.
+
+\begin{patternexample}{Penjumlahan Mendatar}
+\gridpuzzle{2}{3}{5}{4}{5}{9}{6}{7}{\gap}
+\vspace{1mm}
+Baris pertama: $2+3=5$. Baris kedua: $4+5=9$. Aturannya, kolom pertama ditambah kolom kedua menghasilkan kolom ketiga. Jadi $6+7=13$.
+\end{patternexample}
+
+\begin{patternexample}{Penjumlahan Vertikal}
+\gridpuzzle{5}{7}{9}{3}{4}{5}{8}{11}{\gap}
+\vspace{1mm}
+Kolom pertama: $5+3=8$. Kolom kedua: $7+4=11$. Aturannya, baris pertama ditambah baris kedua menghasilkan baris ketiga. Jadi $9+5=14$.
+\end{patternexample}
+
+\begin{patternexample}{Perkalian Mendatar}
+\gridpuzzle{3}{4}{12}{5}{2}{10}{6}{3}{\gap}
+\vspace{1mm}
+Baris pertama: $3 \times 4=12$. Baris kedua: $5 \times 2=10$. Aturannya, kolom pertama dikalikan kolom kedua menghasilkan kolom ketiga. Jadi $6 \times 3=18$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 1 · Dasar}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{15}{8}{7}{13}{5}{8}{20}{9}{\gap}
+\choices{9}{10}{11}{12}{13}
+\answerspace[1.8cm]
+\end{practice}
+
+\begin{practice}{Tingkat 1 · Dasar}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{4}{6}{8}{5}{7}{\gap}{9}{13}{15}
+\choices{6}{7}{8}{9}{10}
+\answerspace[1.8cm]
+\end{practice}
+
+\begin{practice}{Tingkat 1 · Dasar}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{2}{6}{3}{4}{20}{5}{3}{\gap}{4}
+\choices{10}{11}{12}{13}{15}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Operasi Gabungan dan Sel Tengah}
+
+Aturan tidak selalu berupa satu operasi tunggal. Ada tabel yang memakai dua operasi berurutan, ada juga yang menempatkan hasil operasi di sel tengah. Tuliskan operasinya di samping setiap baris atau kolom agar polanya mudah dibandingkan.
+
+\begin{patternexample}{Operasi Gabungan}
+\gridpuzzle{2}{7}{11}{3}{6}{12}{4}{8}{\gap}
+\vspace{1mm}
+Baris pertama: $2 \times 2+7=11$. Baris kedua: $3 \times 2+6=12$. Aturannya, kolom pertama dikalikan $2$ lalu ditambah kolom kedua. Jadi $4 \times 2+8=16$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{2}{5}{11}{4}{1}{13}{3}{6}{\gap}
+\choices{13}{14}{15}{16}{17}
+\answerspace[1.8cm]
+\end{practice}
+
+\begin{patternexample}{Penjumlahan ke Sel Tengah}
+\gridpuzzle{3}{10}{7}{5}{14}{9}{6}{\gap}{8}
+\vspace{1mm}
+Baris pertama: $3+7=10$. Baris kedua: $5+9=14$. Aturannya, kolom pertama ditambah kolom ketiga menghasilkan kolom tengah. Jadi $6+8=14$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{8}{\gap}{5}{12}{20}{8}{9}{16}{7}
+\choices{10}{11}{12}{13}{14}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Jumlah Baris dan Kolom Tetap}
+
+Pada variasi ini, setiap baris dan kolom memiliki jumlah yang sama. Cari satu baris atau kolom lengkap untuk mengetahui jumlah tetapnya, lalu gunakan jumlah itu pada baris atau kolom yang memuat sel kosong.
+
+\begin{patternexample}{Tabel Ajaib}
+\gridpuzzle{4}{9}{2}{3}{5}{7}{8}{1}{\gap}
+\vspace{1mm}
+Setiap baris, kolom, dan diagonal berjumlah $15$: $4+9+2=15$, $3+5+7=15$, dan $4+5+6=15$. Pada baris ketiga, $8+1+?=15$, sehingga $?=15-9=6$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{5}{9}{10}{12}{3}{9}{7}{12}{\gap}
+\choices{4}{5}{6}{7}{8}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Pola Bilangan Khusus dalam Tabel}
+
+Tabel juga bisa memuat bilangan khusus yang disusun menurut baris atau kolom, misalnya kuadrat, kubik, atau Fibonacci. Ubah bilangan ke bentuk pangkat atau urutannya untuk melihat pola yang dipakai.
+
+\begin{patternexample}{Bilangan Kuadrat}
+\gridpuzzle{1}{4}{9}{16}{25}{36}{49}{64}{\gap}
+\vspace{1mm}
+Bilangan pada tabel adalah kuadrat $1^2$ sampai $9^2$ menurut urutan baris. Suku berikutnya adalah $9^2=81$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{1}{8}{27}{64}{125}{216}{343}{\gap}{729}
+\choices{400}{484}{512}{625}{729}
+\answerspace[1.8cm]
+\end{practice}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{1}{1}{2}{3}{5}{8}{13}{21}{\gap}
+\choices{28}{30}{32}{34}{36}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Tabel Berulang dan Bergeser}
+
+Pada tabel bergeser, baris atau kolom berikutnya adalah salinan baris sebelumnya yang digeser satu atau lebih posisi. Bandingkan letak setiap bilangan dari baris ke baris untuk menemukan arah pergeserannya.
+
+\begin{patternexample}{Tabel Bergeser}
+\gridpuzzle{4}{7}{9}{7}{9}{4}{9}{\gap}{7}
+\vspace{1mm}
+Baris kedua adalah baris pertama yang digeser satu posisi ke kiri: $4,7,9 \rightarrow 7,9,4$. Baris ketiga bergeser lagi: $7,9,4 \rightarrow 9,4,7$. Jadi bilangan yang hilang adalah $4$.
+\end{patternexample}
+
+\begin{practice}{Tingkat 2 · Menengah}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{5}{8}{2}{8}{2}{5}{2}{\gap}{8}
+\choices{2}{5}{8}{3}{6}
+\answerspace[1.8cm]
+\end{practice}
+
+\section{Strategi Pemecahan Pola Tabel}
+
+Gunakan urutan berikut setiap kali menemui tabel $3\times3$:
+\begin{enumerate}
+  \item \textbf{Pilih garis lengkap.} Mulai dari baris atau kolom yang ketiga bilangannya diketahui.
+  \item \textbf{Uji operasi sederhana.} Periksa penjumlahan, pengurangan, perkalian, dan pembagian, baik mendatar maupun vertikal.
+  \item \textbf{Naikkan tingkat aturan.} Jika operasi tunggal tidak cocok, uji operasi gabungan atau posisi sel tengah.
+  \item \textbf{Periksa jenis khusus.} Cocokkan dengan jumlah tetap, bilangan kuadrat/kubik/Fibonacci, atau pola bergeser.
+  \item \textbf{Verifikasi dan eliminasi.} Pastikan aturan berlaku di dua garis berbeda, lalu buang pilihan yang mustahil.
+\end{enumerate}
+
+\begin{quickref}[Alur Cepat Pola Tabel]
+\begin{itemize}
+  \item Dua garis lengkap dengan operasi sama $\rightarrow$ terapkan pada garis yang memuat sel kosong.
+  \item Operasi tunggal gagal $\rightarrow$ coba operasi gabungan atau sel tengah.
+  \item Semua baris/kolom berjumlah sama $\rightarrow$ hitung jumlah tetap dari garis lengkap.
+  \item Angka tumbuh cepat $\rightarrow$ tulis bentuk kuadrat, kubik, atau Fibonacci.
+  \item Baris berikutnya tampak seperti salinan $\rightarrow$ periksa arah dan besar pergeseran.
+\end{itemize}
+\end{quickref}
+
+\begin{examtip}
+Jangan mulai dari sel kosong. Dua baris atau kolom lengkap biasanya sudah cukup untuk menebak aturan, lalu hasilnya diuji pada garis ketiga.
+\end{examtip}
+
+\begin{commonmistake}
+Menganggap aturan selalu berlaku mendatar. Jika baris tidak menunjukkan pola yang konsisten, periksa kolom dengan cara yang sama.
+\end{commonmistake}
+
+\section{Simulasi Mini Pola Tabel}
+
+Kerjakan 8 soal campuran berikut dalam 10 menit tanpa kalkulator. Setiap soal bernilai 1 poin. Kunci dan pembahasan ada di Bab 10.
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 1}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{4}{6}{\gap}{8}{5}{13}{7}{9}{16}
+\choices{9}{10}{11}{12}{13}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 2}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{20}{15}{18}{8}{6}{7}{12}{9}{\gap}
+\choices{11}{12}{13}{14}{15}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 3}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{1}{3}{7}{2}{5}{11}{4}{9}{\gap}
+\choices{15}{17}{18}{19}{21}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 4}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{2}{3}{5}{4}{2}{6}{8}{\gap}{30}
+\choices{4}{5}{6}{7}{8}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 5}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{8}{7}{10}{11}{9}{5}{6}{\gap}{10}
+\choices{6}{9}{10}{11}{12}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 6}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{4}{9}{\gap}{25}{36}{49}{64}{81}{100}
+\choices{12}{14}{15}{16}{18}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 7}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{6}{3}{8}{3}{8}{6}{8}{\gap}{3}
+\choices{2}{3}{4}{5}{6}
+\end{practice}
+
+\begin{practice}{Simulasi Pola Tabel · Nomor 8}
+Tentukan bilangan yang tepat untuk menggantikan tanda tanya.
+\gridpuzzle{12}{4}{3}{18}{6}{3}{24}{8}{\gap}
+\choices{2}{3}{4}{6}{8}
+\end{practice}
