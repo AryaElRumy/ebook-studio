@@ -47,7 +47,7 @@
   \vspace{1.8mm}}
 
 % ---- barisan dengan panah melengkung antarsuku ---------------------
-\newcommand{\arrowpattern}[3][1.15]{%
+\NewDocumentCommand{\arrowpattern}{O{1.15} O{} m m}{%
   \par\vspace{1.2mm}%
   {\centering
   \begin{tikzpicture}[
@@ -58,13 +58,19 @@
     curvedarrow/.style={-{Stealth[length=2.2mm,width=1.7mm]}, draw=accent,
       line width=0.8pt}
   ]
-    \foreach \val [count=\i] in {#2} {
+    \foreach \val [count=\i] in {#3} {
       \node[numnode] (pa\i) at (\i*#1,0) {\val};
     }
-    \foreach \op [count=\i] in {#3} {
+    \foreach \op [count=\i] in {#4} {
       \pgfmathtruncatemacro{\j}{\i+1}
       \draw[curvedarrow] (pa\i.north) to[bend left=52]
         node[opnode, above=0.5mm] {$\op$} (pa\j.north);
+    }
+    \ifstrequal{#2}{}{}{%
+      \foreach \op [count=\i] in {#2} {
+        \draw[curvedarrow] ({\i*#1+0.5*#1},-0.55) to[bend right=45]
+          node[opnode, below=0.6mm] {$\op$} ({\i*#1+1.5*#1},-0.55);
+      }%
     }
   \end{tikzpicture}\par}%
   \vspace{1.8mm}}
